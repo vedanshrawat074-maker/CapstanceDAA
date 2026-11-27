@@ -1,0 +1,48 @@
+
+=== STEP 1: SORTED PARCELS (deadline, then value) ===
+  ID  Wt  Val Deadline Dest
+   2   3   40        2    1
+   4   4   30        2    2
+   1   5   60        4    3
+   3   8   90        6    5
+   5   6   70        8    4
+   6   2   25       10    6
+
+=== STEP 2: KNAPSACK (capacity = 15 kg) ===
+DP table (rows = parcels considered, columns = capacity 0..W):
+  i=0  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  i=1  [0, 0, 0, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40]
+  i=2  [0, 0, 0, 40, 40, 40, 40, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+  i=3  [0, 0, 0, 40, 40, 60, 60, 70, 100, 100, 100, 100, 130, 130, 130, 130]
+  i=4  [0, 0, 0, 40, 40, 60, 60, 70, 100, 100, 100, 130, 130, 150, 150, 160]
+  i=5  [0, 0, 0, 40, 40, 60, 70, 70, 100, 110, 110, 130, 130, 150, 170, 170]
+  i=6  [0, 0, 25, 40, 40, 65, 70, 85, 100, 110, 125, 135, 135, 155, 170, 175]
+Best total value : 175
+Chosen parcels   : [1, 3, 6]
+Total weight     : 15 kg
+
+=== STEP 3: DIJKSTRA from depot (node 0) ===
+  Depot -> 3: dist = 11, path = [0, 1, 3]
+  Depot -> 5: dist = 13, path = [0, 2, 4, 5]
+  Depot -> 6: dist = 16, path = [0, 2, 4, 5, 6]
+
+=== STEP 4: NEAREST-NEIGHBOUR DELIVERY ROUTE ===
+Route : 0 -> 3 -> 5 -> 6 -> 0
+Total route length: 34
+
+=== RUNTIME (seconds) ===
+  Merge Sort        : 0.000029
+  Knapsack DP       : 0.000037
+  Dijkstra          : 0.000016
+  Nearest Neighbour : 0.000044
+
+=== BENCHMARK ===
+    n         Merge Sort        Knapsack DP           Dijkstra  Nearest Neighbour
+   10           0.000020           0.000217           0.000016           0.000086
+   50           0.000081           0.001042           0.000028           0.000291
+  100           0.000184           0.002152           0.000061           0.000916
+  200           0.000396           0.004352           0.000118           0.003843
+  400           0.000946           0.008827           0.000202           0.009130
+  800           0.002100           0.018199           0.000559           0.033906
+
+Saved runtime_chart.png
